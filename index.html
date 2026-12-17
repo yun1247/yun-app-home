@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#edf0f3"><title>云的工作台 · Yun App</title>
+<meta name="theme-color" content="#eef5ff"><title>云的工作台 · Yun App</title>
 <style>
 :root{--paper:#f8f7f0;--ink:#172c24;--green:#235642;--quiet:#506358;--line:#cbd4c9;--soft:#e6ede3;--white:#fffef8;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--paper);color-scheme:light}
 *,*::before,*::after{box-sizing:border-box}
@@ -72,6 +72,19 @@ h1{letter-spacing:0;text-shadow:none;color:#252930}.intro{color:#404953}
 .row:hover{background:#ffffffe3;border-color:#fff}
 .cheese-art{display:inline-block;vertical-align:-.075em;height:.95em;width:auto;max-width:100%;overflow:visible;fill:currentColor}.cheese-plain:not(:only-child){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 h1 .cheese-art{height:.99em;vertical-align:-.02em}h2 .cheese-art,.name .cheese-art,.primary .cheese-art{height:1.05em}
+
+/* Cloud Blue: an ultramarine current under white glass. */
+:root{--paper:#eef5ff;--ink:#102345;--green:#264987;--quiet:#334d73;--line:#31548d49;--soft:#f3f7ff}
+body{background:radial-gradient(ellipse at 12% 0%,#fff 0%,#fcfdff 19%,#f0f6ff94 41%,transparent 69%),radial-gradient(ellipse at 95% 16%,#a3c7ff 5%,transparent 59%),linear-gradient(154deg,#f5f9ff 11%,#d3e4ff 45%,#8fb7ff 72%,#f3f8ff 100%)}
+h1{color:#102951}.intro{color:#314b70}.wordmark{filter:grayscale(1) sepia(.27) hue-rotate(174deg) saturate(2.2)}
+.primary{background:linear-gradient(150deg,#3965c1,#244795 74%,#16397c);border-color:#2c519b;box-shadow:0 8px 23px #163f8d37,inset 0 1px 1px #ffffff74,inset 0 -3px 10px #10275b50}
+.primary:hover{background:linear-gradient(150deg,#4375d6,#234caa 78%,#204186);box-shadow:0 12px 28px #163f8d48,inset 0 1px 1px #ffffff70}
+.scene-action{color:#244477;background:#f9fcfff2;box-shadow:0 2px 8px #335fa026,inset 0 -1px 2px #5683c92b}
+.series::before{background:#3d6bc5}.plinth{background:linear-gradient(145deg,#ffffffeb,#eef5ffe7 64%,#cfdef8e7);box-shadow:0 25px 52px #23498c36,inset 0 1px 1px #fff,inset 0 -3px 10px #3a66ae25}
+@supports(backdrop-filter:blur(10px)){.plinth{background:linear-gradient(150deg,#ffffffcb,#edf5ffa7 62%,#c8dbf989);backdrop-filter:blur(15px) saturate(1.15)}.scene-action{background:#f8fbffce}}
+.picture{background:#dbe8ff;outline-color:#45619857}.picture img{filter:grayscale(1) sepia(.16) hue-rotate(164deg) saturate(1.6)}
+.segments{background:#8aa9de63;border-color:#5a7ab869}.slider{background:linear-gradient(150deg,#fff,#eff5ff 78%,#d9e9ff);box-shadow:inset 0 1px 1px #fff,0 2px 8px #2a518a43}.segments button,.segments button[aria-pressed=true]{color:#1b3d70}
+.row{background:#f8fbffda;box-shadow:0 3px 12px #3d64aa27}.row:hover{background:#fff}
 </style></head>
 <body><canvas class="tide" aria-hidden="true"></canvas><header class="wrap head"><a class="brand" href="./" aria-label="Yun App 首页"><svg viewBox="0 0 490 154" aria-hidden="true" class="wordmark"><defs><linearGradient id="cheddar" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ffe397"/><stop offset=".62" stop-color="#f9c65e"/><stop offset="1" stop-color="#f4af43"/></linearGradient></defs><g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M28 28 57 57 85 28 M57 57v51 M107 57v25c0 19 9 26 22 26s24-10 24-26V57 M153 85v23 M178 106V58 M180 79c0-15 9-22 20-22 13 0 21 9 21 24v26 M258 107l29-79q4-9 8 0l28 79 M269 78h44 M345 58v73 M347 69q8-13 21-13c15 0 25 11 25 26s-11 26-25 26q-14 0-22-12 M418 57v74 M420 69q8-13 21-13c15 0 25 11 25 26s-11 26-25 26q-14 0-22-12" transform="translate(1 5)" stroke="#56351c" stroke-width="25"/><path d="M28 28 57 57 85 28 M57 57v51 M107 57v25c0 19 9 26 22 26s24-10 24-26V57 M153 85v23 M178 106V58 M180 79c0-15 9-22 20-22 13 0 21 9 21 24v26 M258 107l29-79q4-9 8 0l28 79 M269 78h44 M345 58v73 M347 69q8-13 21-13c15 0 25 11 25 26s-11 26-25 26q-14 0-22-12 M418 57v74 M420 69q8-13 21-13c15 0 25 11 25 26s-11 26-25 26q-14 0-22-12" stroke="#805021" stroke-width="24"/><path d="M28 28 57 57 85 28 M57 57v51 M107 57v25c0 19 9 26 22 26s24-10 24-26V57 M153 85v23 M178 106V58 M180 79c0-15 9-22 20-22 13 0 21 9 21 24v26 M258 107l29-79q4-9 8 0l28 79 M269 78h44 M345 58v73 M347 69q8-13 21-13c15 0 25 11 25 26s-11 26-25 26q-14 0-22-12 M418 57v74 M420 69q8-13 21-13c15 0 25 11 25 26s-11 26-25 26q-14 0-22-12" stroke="url(#cheddar)" stroke-width="21"/></g><g fill="#ba6a25" stroke="#ffe29e" stroke-width="1.3"><circle cx="38" cy="40" r="3.5"/><circle cx="60" cy="64" r="3.8"/><circle cx="57" cy="92" r="4.6"/><circle cx="109" cy="74" r="3.7"/><circle cx="131" cy="107" r="4"/><circle cx="151" cy="83" r="2.5"/><circle cx="178" cy="65" r="3"/><circle cx="207" cy="59" r="3.3"/><circle cx="221" cy="96" r="4"/><circle cx="275" cy="62" r="3.8"/><circle cx="289" cy="31" r="3.2"/><circle cx="304" cy="74" r="3.4"/><circle cx="320" cy="101" r="4.5"/><circle cx="346" cy="79" r="3"/><circle cx="346" cy="118" r="4.1"/><circle cx="382" cy="62" r="3.1"/><circle cx="391" cy="92" r="3.4"/><circle cx="421" cy="107" r="4"/><circle cx="449" cy="58" r="4"/><circle cx="467" cy="79" r="3.1"/></g></svg><span class="brand-label" aria-hidden="true">个人工作台</span></a><a class="header-link" href="https://cold-frog-0e9a.yun282.workers.dev/">打开现有 Yun App <span aria-hidden="true">↗</span></a></header>
 <main class="wrap">
@@ -105,9 +118,9 @@ if(ctx){
   ctx.clearRect(0,0,w,h);
   const span=Math.max(w,h), sway=Math.sin(t*.42);
   glow(w*(.79+.15*sway)+x*.11,h*(.17+.16*Math.cos(t*.36))+y*.08,span*.67,'rgba(255,255,255,.96)');
-  glow(w*(.73+.22*Math.cos(t*.33)),h*(.76+.13*sway),span*.49,'rgba(118,126,141,.28)');
+  glow(w*(.73+.22*Math.cos(t*.33)),h*(.76+.13*sway),span*.49,'rgba(63,121,243,.43)');
   glow(w*(.12+.1*Math.sin(t*.51)),h*.66,span*.44,'rgba(255,255,255,.80)');
-  const g=ctx.createLinearGradient(0,h*.8,w,h*.3);g.addColorStop(0,'rgba(106,115,128,.14)');g.addColorStop(.40,'rgba(110,123,136,.46)');g.addColorStop(.65,'rgba(255,255,255,.94)');g.addColorStop(1,'rgba(107,115,130,.10)');
+  const g=ctx.createLinearGradient(0,h*.8,w,h*.3);g.addColorStop(0,'rgba(57,98,179,.16)');g.addColorStop(.40,'rgba(60,112,205,.55)');g.addColorStop(.65,'rgba(255,255,255,.94)');g.addColorStop(1,'rgba(38,97,196,.15)');
   const shift=x*.10, dy=y*.065, amp=Math.min(85,h*.095);
   function ribbon(base,phase){
    ctx.moveTo(-w*.10,base);
@@ -117,7 +130,7 @@ if(ctx){
   for(let i=0;i<28;i++){const u=i/27, phase=Math.sin(t*.7+u*3)*.40;const base=h*(.45+u*.32)+amp*Math.sin(t*.55+u*3.4)*.95;ctx.globalAlpha=Math.sin(u*Math.PI)*.65+.2;ctx.strokeStyle=g;ctx.lineWidth=i%6===0?1.5:.75;ctx.beginPath();ribbon(base,phase);ctx.stroke();}
   ctx.globalAlpha=1;
   for(const wave of waves){const age=t-wave.at, life=1.55;if(age<0||age>life)continue;const f=age/life,r=8+(1-Math.pow(1-f,1.42))*Math.min(span*.28,305),cx=wave.u*w,cy=wave.v*h;
-    for(let k=0;k<3;k++){const rr=Math.max(2,r-k*12);ctx.lineWidth=k===0?1.6:1;ctx.strokeStyle='rgba(92,101,116,'+(1-f)*(.74-k*.18)+')';ctx.beginPath();ctx.ellipse(cx,cy,rr,rr*.64,-.16,0,Math.PI*2);ctx.stroke();}
+    for(let k=0;k<3;k++){const rr=Math.max(2,r-k*12);ctx.lineWidth=k===0?1.6:1;ctx.strokeStyle='rgba(41,94,192,'+(1-f)*(.74-k*.18)+')';ctx.beginPath();ctx.ellipse(cx,cy,rr,rr*.64,-.16,0,Math.PI*2);ctx.stroke();}
   }
   waves=waves.filter(o=>t-o.at<1.55);
  }
