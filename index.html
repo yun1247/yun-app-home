@@ -1,19 +1,93 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yun App · 云的工作台</title><meta name="description" content="Yun App 的项目入口。">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f2e7">
+<title>Yun App · 云的工作台</title><meta name="description" content="云的工作台：访问正在用的应用，试试可操作的交互练习。">
 <style>
-:root{color-scheme:light;background:#f5f2e9;color:#222b26;font-family:system-ui,"Microsoft YaHei",sans-serif}
-*{box-sizing:border-box}body{margin:0;padding:clamp(24px,7vw,84px)}main{max-width:880px;margin:auto}
-header{border-top:2px solid #222b26;padding-top:13px;display:flex;justify-content:space-between;gap:12px;font-size:13px;letter-spacing:.1em}
-h1{margin:clamp(48px,12vh,120px) 0 12px;font-size:clamp(58px,14vw,124px);line-height:.96;letter-spacing:-.085em}
-p{font-size:clamp(16px,3vw,21px);line-height:1.65;margin:0;color:#4e574f}
-.links{margin-top:48px;border-top:1px solid #bec5b8}
-.links a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:58px;border-bottom:1px solid #bec5b8;color:#213d31;text-decoration:none;font-size:16px}
-.links a:hover{text-decoration:underline}a:focus-visible{outline:3px solid #806332;outline-offset:4px}
-footer{margin-top:30px;color:#515a52;font-size:13px;letter-spacing:.05em}
-</style></head><body><main>
-<header><span>YUN / WORKSPACE</span><span>项目入口</span></header>
-<h1>Yun App</h1><p>云的工作台。网页、小工具和正在做的项目，从这里出发。</p>
-<nav class="links" aria-label="项目"><a href="https://cold-frog-0e9a.yun282.workers.dev/">打开现有 Yun App <span aria-hidden="true">↗</span></a><a href="./demos/">交互练习 · 验收版 <span aria-hidden="true">↗</span></a></nav>
-<footer>Yun App · 项目首页</footer>
-</main></body></html>
+:root{color-scheme:light;--ink:#183b2d;--muted:#4f6053;--line:#bac4b1;--paper:#f4f2e7;--yellow:#ffd579;font-family:system-ui,"Microsoft YaHei","PingFang SC",sans-serif;color:#183b2d;background:#f4f2e7}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 85% 10%,#e0e6d3 0,transparent 62%),radial-gradient(ellipse at 5% 43%,#faf2d8 0,transparent 52%),var(--paper)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");opacity:.22}
+.shell{position:relative;width:min(1120px,calc(100% - 96px));margin-inline:auto}
+.header{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.025em;text-decoration:none}.brand img,.brand svg{width:29px;height:29px;display:block}
+a{color:inherit}a:focus-visible{outline:3px solid #7e501c;outline-offset:4px}button:focus-visible{outline:3px solid #7e501c;outline-offset:4px}
+nav a{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-size:.88rem;text-decoration:none}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.hero{padding:clamp(40px,7vw,92px) 0 clamp(38px,6.5vw,76px);display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(25px,5vw,70px);align-items:center}
+.eyebrow,.meta,.count{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.72rem;letter-spacing:.105em;font-variant-numeric:tabular-nums}
+.eyebrow{display:flex;align-items:center;gap:8px;color:#315644;font-weight:650;margin:0 0 12px}.eyebrow::before{content:"";width:8px;height:8px;border-radius:99px;background:#427e56;box-shadow:0 0 0 3px #dce6cf}
+h1{font-size:clamp(2rem,5vw,5rem);margin:0;line-height:1}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.wordmark{display:block;width:100%;margin:-3px 0 0 -5px;overflow:visible;transform-origin:16% 62%}.wordmark:hover{animation:wiggle .52s ease both}
+@keyframes wiggle{36%{transform:rotate(-2deg) scale(1.022)}71%{transform:rotate(.9deg)}}
+.tagline{font-size:clamp(1.45rem,3.4vw,2.65rem);line-height:1.16;letter-spacing:-.06em;font-weight:760;margin:0 0 13px}
+.desc{color:var(--muted);font-size:clamp(.93rem,1.4vw,1.05rem);line-height:1.72;max-width:32ch;margin:0 0 24px}
+.cta{display:inline-flex;align-items:center;gap:24px;padding:0 16px;min-height:48px;border-radius:8px;text-decoration:none;background:#214e39;color:#fff9e7;font-weight:660;font-size:.9rem;transition:background .18s,transform .22s,box-shadow .22s}.cta:hover{background:#163f2c;transform:translateY(-2px);box-shadow:0 7px 11px #244a3726}.arrow{display:inline-block;transition:transform .22s}.cta:hover .arrow,.tile:hover .arrow{transform:translate(3px,-2px)}
+figure{margin:0}.poster{display:block;width:100%;height:auto;border-radius:21px;box-shadow:0 16px 42px #243e2d1c}
+.cheese-piece{transform-origin:244px 198px;transition:transform .52s cubic-bezier(.22,.82,.22,1.2)}figure:hover .cheese-piece{transform:translateY(-8px) rotate(-2.5deg)}.glint{transform-box:fill-box;transform-origin:center;transition:transform .38s}figure:hover .glint{transform:rotate(18deg) scale(1.17)}figure:hover .glint.second{transform:rotate(-12deg) scale(1.14)}
+figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;color:var(--muted);font-size:.73rem}
+.directory{border-top:1px solid var(--line);padding-top:20px}.directory-head{display:flex;justify-content:space-between;gap:14px;align-items:baseline;margin-bottom:15px}.directory h2{font-size:1.13rem;margin:0;letter-spacing:-.02em}.count{color:var(--muted)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:14px;position:relative;min-height:88px;padding:14px 16px;text-decoration:none;border:1px solid var(--line);border-radius:12px;background:#fbfaeea8;transition:border-color .18s,background .18s,transform .22s,box-shadow .22s}
+.tile:hover{transform:translateY(-3px);border-color:#849f83;background:#fffdf3;box-shadow:0 9px 22px #203d2d12}
+.tile-icon{display:grid;place-items:center;width:44px;height:44px;background:#e3ead8;border-radius:8px;color:#275340}.tile:nth-child(2) .tile-icon{background:#f8e2a9;color:#604920}.tile-icon svg{width:23px;height:23px}
+.tile strong,.tile small{display:block}.tile strong{font-size:1rem;margin-bottom:4px}.tile small{font-size:.8rem;line-height:1.4;color:var(--muted)}.tile .arrow{font-size:1.13rem}
+footer{margin-top:36px;padding:14px 0 22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;color:var(--muted);font-size:.73rem}
+@media(max-width:790px){.shell{width:calc(100% - 48px)}.hero{gap:22px}.desc{font-size:.88rem}}
+@media(max-width:620px){.shell{width:calc(100% - 34px)}.header{height:59px}.hero{grid-template-columns:1fr;padding:30px 0 29px;gap:26px}.wordmark{max-width:420px;margin-left:-4px}.tiles{grid-template-columns:1fr}.tile{min-height:80px}.tagline{font-size:clamp(1.6rem,7vw,2.5rem)}figure{max-width:485px}footer{margin-top:26px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}figure:hover .cheese-piece,figure:hover .glint,.cta:hover,.tile:hover,.cta:hover .arrow,.tile:hover .arrow{transform:none!important}}
+.poster-button{display:block;width:100%;padding:0;border:0;border-radius:21px;background:none;cursor:pointer;color:inherit;touch-action:manipulation}
+@keyframes cheese-hop{0%,100%{transform:translateY(0)}35%{transform:translateY(-18px) rotate(-4deg)}67%{transform:translateY(3px) rotate(1.5deg)}82%{transform:translateY(-3px)}}
+.poster-button.hop .cheese-piece{animation:cheese-hop .64s cubic-bezier(.24,.75,.38,1)}
+.poster-button:active .glint{transform:scale(1.28)}
+@media(prefers-reduced-motion:reduce){.poster-button.hop .cheese-piece{animation:none!important}.poster-button:active .glint{transform:none}}
+</style></head><body><div class="shell">
+<header class="header"><a class="brand" href="./" aria-label="Yun App 首页"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#214e39"/><path d="M7 9l8 8 8-8m-8 8v6" stroke="#ffd579" stroke-width="3.2" stroke-linecap="round" fill="none"/></svg><span>Yun App</span></a>
+<nav aria-label="主导航"><a href="./demos/">交互练习 <span aria-hidden="true">↗</span></a></nav></header>
+<main><section class="hero" aria-labelledby="page-title">
+<div><p class="eyebrow">YUN / WORKSPACE</p>
+<h1 id="page-title"><span class="sr">Yun App</span><svg viewBox="0 0 490 154" aria-hidden="true" class="wordmark"><defs><linearGradient id="cheddar" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ffe397"/><stop offset=".62" stop-color="#f9c65e"/><stop offset="1" stop-color="#f4af43"/></linearGradient></defs><g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M28 28 57 57 85 28 M57 57v51 M107 57v25c0 19 9 26 22 26s24-10 24-26V57 M153 85v23 M178 106V58 M180 79c0-15 9-22 20-22 13 0 21 9 21 24v26 M258 107l29-79q4-9 8 0l28 79 M269 78h44 M345 58v73 M347 69q8-13 21-13c15 0 25 11 25 26s-11 26-25 26q-14 0-22-12 M418 57v74 M420 69q8-13 21-13c15 0 25 11 25 26s-11 26-25 26q-14 0-22-12" transform="translate(1 5)" stroke="#56351c" stroke-width="25"/><path d="M28 28 57 57 85 28 M57 57v51 M107 57v25c0 19 9 26 22 26s24-10 24-26V57 M153 85v23 M178 106V58 M180 79c0-15 9-22 20-22 13 0 21 9 21 24v26 M258 107l29-79q4-9 8 0l28 79 M269 78h44 M345 58v73 M347 69q8-13 21-13c15 0 25 11 25 26s-11 26-25 26q-14 0-22-12 M418 57v74 M420 69q8-13 21-13c15 0 25 11 25 26s-11 26-25 26q-14 0-22-12" stroke="#805021" stroke-width="24"/><path d="M28 28 57 57 85 28 M57 57v51 M107 57v25c0 19 9 26 22 26s24-10 24-26V57 M153 85v23 M178 106V58 M180 79c0-15 9-22 20-22 13 0 21 9 21 24v26 M258 107l29-79q4-9 8 0l28 79 M269 78h44 M345 58v73 M347 69q8-13 21-13c15 0 25 11 25 26s-11 26-25 26q-14 0-22-12 M418 57v74 M420 69q8-13 21-13c15 0 25 11 25 26s-11 26-25 26q-14 0-22-12" stroke="url(#cheddar)" stroke-width="21"/></g><g fill="#ba6a25" stroke="#ffe29e" stroke-width="1.3"><circle cx="38" cy="40" r="3.5"/><circle cx="60" cy="64" r="3.8"/><circle cx="57" cy="92" r="4.6"/><circle cx="109" cy="74" r="3.7"/><circle cx="131" cy="107" r="4"/><circle cx="151" cy="83" r="2.5"/><circle cx="178" cy="65" r="3"/><circle cx="207" cy="59" r="3.3"/><circle cx="221" cy="96" r="4"/><circle cx="275" cy="62" r="3.8"/><circle cx="289" cy="31" r="3.2"/><circle cx="304" cy="74" r="3.4"/><circle cx="320" cy="101" r="4.5"/><circle cx="346" cy="79" r="3"/><circle cx="346" cy="118" r="4.1"/><circle cx="382" cy="62" r="3.1"/><circle cx="391" cy="92" r="3.4"/><circle cx="421" cy="107" r="4"/><circle cx="449" cy="58" r="4"/><circle cx="467" cy="79" r="3.1"/></g></svg></h1>
+<p class="tagline">云的工作台</p>
+<p class="desc">打开已有应用，或直接上手试交互练习。</p>
+<a class="cta" href="./demos/">打开交互练习 <span class="arrow" aria-hidden="true">↗</span></a></div>
+<figure><button type="button" class="poster-button" aria-label="让奶酪轻弹一下"><svg viewBox="0 0 485 365" role="img" aria-label="绘图板上，一块琥珀色的奶酪浮在轨道中央" class="poster">
+<defs>
+<pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0v22" fill="none" stroke="#4d6c54" stroke-opacity=".13"/></pattern>
+<pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".74" fill="#625438" opacity=".16"/></pattern>
+<linearGradient id="paper" x2="0" y2="1"><stop stop-color="#efeedd"/><stop offset="1" stop-color="#d9e0c8"/></linearGradient>
+<linearGradient id="top" x2="0" y2="1"><stop stop-color="#ffe598"/><stop offset="1" stop-color="#f9ca62"/></linearGradient>
+<linearGradient id="side" x2="0" y2="1"><stop stop-color="#f4af41"/><stop offset="1" stop-color="#e18c29"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#f4e8ae"/><stop offset="1" stop-color="#f4e8ae" stop-opacity="0"/></radialGradient>
+<filter id="shade" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<rect x=".5" y=".5" width="484" height="364" rx="21" fill="url(#paper)" stroke="#a0ae91"/>
+<rect x="1" y="1" width="483" height="363" rx="20" fill="url(#grid)"/>
+<circle cx="243" cy="170" r="162" fill="url(#halo)"/>
+<g fill="#345e49" font-family="monospace" font-size="9" letter-spacing="1.5"><text x="24" y="34">YUN DESIGN SKETCH</text><text x="414" y="34">FIG. 01</text><text x="24" y="337">STUDY / FORM &amp; MOTION</text><text x="411" y="337">01 / 12</text></g>
+<g fill="none" stroke="#587c62" stroke-opacity=".64">
+<path d="M30 63h19m-10-9v18m406 218h18m-9-9v18M243 72v217M81 176h326" stroke-dasharray="3 5"/>
+<circle cx="243" cy="176" r="101" stroke-dasharray="3 5"/>
+<ellipse cx="243" cy="184" rx="181" ry="51" transform="rotate(-22 243 184)"/>
+<ellipse cx="243" cy="184" rx="181" ry="54" transform="rotate(18 243 184)" stroke-opacity=".36"/>
+<path d="m103 247-22 32H46m340-146 23-35h39" stroke-dasharray="2 4"/></g>
+<g fill="#3c7658"><circle cx="104" cy="247" r="3.2"/><circle cx="381" cy="127" r="4"/><circle cx="386" cy="134" r="2.8"/></g>
+<ellipse cx="245" cy="268" rx="115" ry="17" fill="#605a2c" opacity=".28" filter="url(#shade)"/>
+<g class="cheese-piece">
+<path d="M113 183 249 224 365 167v42q-1 15-13 22l-88 47q-9 4-19 1l-120-37q-12-4-12-18z" fill="url(#side)" stroke="#634522" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M249 228v49" stroke="#a7662a" stroke-width="2" opacity=".62"/>
+<path d="M119 180 260 108q8-4 18 2l81 45q14 8 4 16l-112 59q-8 5-17 2l-108-34q-20-7-7-18Z" fill="url(#top)" stroke="#674823" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M127 184 263 116q4-2 10 1" fill="none" stroke="#fff0ab" stroke-width="3" stroke-linecap="round"/>
+<path d="M119 192 237 230q8 3 18-2l107-57v34q-1 17-13 23l-90 46q-7 4-15 1l-117-37q-8-3-8-14" fill="url(#dots)" opacity=".7"/>
+<g fill="#c38436" stroke="#ffe19a" stroke-width="2"><ellipse cx="205" cy="176" rx="16" ry="8" transform="rotate(9 205 176)"/><ellipse cx="277" cy="139" rx="10" ry="5"/><ellipse cx="286" cy="177" rx="20" ry="10" transform="rotate(-12 286 177)"/><ellipse cx="230" cy="200" rx="10" ry="5"/><ellipse cx="323" cy="155" rx="7" ry="3.8"/></g>
+<g fill="#a85e25" stroke="#f8bd62" stroke-width="1.4"><ellipse cx="147" cy="218" rx="8" ry="6" transform="rotate(22 147 218)"/><ellipse cx="203" cy="242" rx="12" ry="7" transform="rotate(17 203 242)"/><ellipse cx="290" cy="246" rx="8" ry="5" transform="rotate(-32 290 246)"/><ellipse cx="337" cy="214" rx="11" ry="7" transform="rotate(-28 337 214)"/></g>
+</g>
+<path class="glint" d="M364 93q4 20 23 22-19 2-23 22-3-20-23-22 20-2 23-22z" fill="#fff4b9" stroke="#856627" stroke-width="1.2"/>
+<path class="glint second" d="M99 143q2 12 13 13-11 3-13 14-2-11-13-14 11-1 13-13z" fill="#ffda7d" stroke="#856627"/>
+<g transform="translate(364 250) rotate(-9)"><path d="m0 0 17 9-8 1-3 7z" fill="#f5f3db" stroke="#375c43" stroke-width="1.4"/><rect x="19" y="12" width="43" height="16" rx="4" fill="#214b39"/><text x="27" y="23" fill="#fff8e3" font-family="monospace" font-size="8">YUN</text></g>
+</svg></button><figcaption><span class="meta">FIG. 01</span><span>点一下，试试奶酪动效</span></figcaption></figure>
+</section>
+<section class="directory" aria-labelledby="workspace"><div class="directory-head"><h2 id="workspace">工作台入口</h2><span class="count">02 / LINKS</span></div>
+<div class="tiles">
+<a class="tile" href="https://cold-frog-0e9a.yun282.workers.dev/"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18m-12 4 2 2-2 2m5 0h3"/></svg></span><span><strong>打开现有 Yun App</strong><small>回到已有应用</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tile" href="./demos/"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 3 4 16 3.5-5L17 12zM15 4v4m-2-2h4m3 10v4m-2-2h4"/></svg></span><span><strong>交互练习 · 验收版</strong><small>六组微交互与手势六件套，在线试玩</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+</div></section>
+</main>
+<footer><span>Yun App · 云的工作台</span><span class="meta">WORKSPACE / VOL. 01</span></footer>
+</div><script>const poster=document.querySelector('.poster-button');poster.addEventListener('click',()=>{poster.classList.remove('hop');void poster.offsetWidth;poster.classList.add('hop')});poster.addEventListener('animationend',()=>poster.classList.remove('hop'));</script></body></html>
