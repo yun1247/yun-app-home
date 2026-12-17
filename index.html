@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f8f7f0"><title>云的工作台 · Yun App</title>
+<meta name="theme-color" content="#071d21"><title>云的工作台 · Yun App</title>
 <style>
 :root{--paper:#f8f7f0;--ink:#172c24;--green:#235642;--quiet:#506358;--line:#cbd4c9;--soft:#e6ede3;--white:#fffef8;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--paper);color-scheme:light}
 *,*::before,*::after{box-sizing:border-box}
@@ -22,14 +22,43 @@ h1{font-size:clamp(44px,6.2vw,82px);font-weight:800;letter-spacing:-.078em;line-
 @media(max-width:800px){.wrap{width:calc(100% - 48px)}.hero{gap:28px;padding-block:47px}.plinth{padding:13px}.panel-foot{gap:8px}.segments button{padding:0 4px}.directory{grid-template-columns:1fr 2fr}}
 @media(max-width:650px){.wrap{width:calc(100% - 36px)}.head{min-height:66px}.brand-label{display:none}.wordmark{width:96px}.hero{grid-template-columns:1fr;gap:29px;padding:33px 0 35px}.kicker{margin-bottom:12px}h1{font-size:clamp(43px,10vw,62px)}.intro{margin-top:14px;font-size:15px}.primary{margin-top:18px}.directory{grid-template-columns:1fr;gap:12px;padding-block:20px 30px}.entries{border-top:1px solid var(--line)}.row{padding-inline:6px;gap:10px}.footer{letter-spacing:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Night Tide: dark teal base, mint highlights, quiet warm brand accent. */
+:root{--paper:#071d21;--ink:#effcf7;--green:#9af5cb;--quiet:#b4d9cf;--line:#a6efe535;--soft:#2d615876;--white:#062921;color-scheme:dark}
+body{isolation:isolate;min-height:100vh;background:radial-gradient(ellipse at 75% 18%,#1f655d88,transparent 54%), radial-gradient(ellipse at 12% 50%,#16494383,transparent 63%),#071d21}
+.tide{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.head{min-height:76px}.head-actions{display:flex;align-items:center;gap:18px}.header-link{color:var(--ink)}.wordmark{filter:drop-shadow(0 2px 8px #f9c36140)}
+.kicker{letter-spacing:.16em}.hero{gap:clamp(25px,6vw,90px);padding-block:78px 68px}
+h1{text-shadow:0 7px 28px #051f1c60}.intro{color:#c1e3da}
+.primary,.scene-action,.plinth,.row{position:relative;isolation:isolate;overflow:hidden;--lx:25%;--ly:0%}
+.primary::before,.scene-action::before,.plinth::before,.row::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse at var(--lx) var(--ly),#e0fff44f,transparent 68%);opacity:.52;transition:opacity .24s}
+.primary:hover::before,.scene-action:hover::before,.row:hover::before,.plinth:hover::before{opacity:1}
+.primary{border-radius:999px;border:1px solid #e4fff2a6;color:#082f25;background:linear-gradient(155deg,#dafff0,#79e6b8 72%,#63c9aa);box-shadow:0 9px 30px #40eac72e,inset 0 1px 2px #fff,inset 0 -3px 10px #2d8e7059;transition:transform .23s,box-shadow .23s}
+.primary:hover{background:linear-gradient(155deg,#effff8,#87efc3 72%,#75d6b9);transform:translateY(-3px);box-shadow:0 12px 31px #40eac747,inset 0 1px 2px #fff,inset 0 -3px 10px #2d8e7059}
+.primary:active,.scene-action:active{transform:scale(.97)}
+.scene-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.scene-action{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 12px;min-height:44px;border:1px solid #bcffed47;border-radius:999px;background:#173c38eb;color:#e3fff4;font-size:12px;font-weight:650;transition:transform .22s}
+.scene-action:hover{transform:translateY(-2px)}.scene-action:disabled{opacity:.62;cursor:not-allowed;transform:none}.scene-action[aria-pressed=true] .icon{opacity:.55}
+.icon{width:15px;height:15px;flex:none}.scene-action[hidden],.scene-actions[hidden]{display:none}
+.plinth{border:1px solid #c0ffea60;border-radius:23px;padding:17px;background:linear-gradient(154deg,#2c615ccf,#10332edb);box-shadow:0 26px 70px #03171799,inset 0 1px 1px #e7fff096,inset 0 -2px 10px #83e4d34a}
+.plinth::after{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(120deg,#caffed24,transparent 38%,transparent 61%,#63f6dc21)}
+@supports (backdrop-filter:blur(10px)){.plinth{background:linear-gradient(154deg,#46827658,#113b38a8);backdrop-filter:blur(17px) saturate(1.36)}.scene-action{background:#133b36b8;backdrop-filter:blur(10px) saturate(1.25)}}
+.preview-top{padding:2px 3px 13px}.series::before{box-shadow:0 0 12px #91ffd6}.picture{border-radius:12px;outline:1px solid #ccfff03a}.picture img{transition:opacity .42s,transform .7s cubic-bezier(.16,1,.3,1);transform:scale(1.025)}.picture img.on{transform:none}
+.panel-foot{padding-top:14px}.segments{border-color:#c1fff04c;border-radius:999px;background:#072623ac}.segments button{border-radius:999px}.slider{border-radius:999px;background:linear-gradient(150deg,#dcfff0,#83eebc);box-shadow:inset 0 1px 2px #fff,0 2px 9px #1ff6b241}.segments button[aria-pressed=true]{color:#062b23}
+.directory{padding-top:25px}.entries{border:0;display:grid;gap:8px}.entries li+li{border:0}.row{border:1px solid #c4fff033;border-radius:13px;background:#102f2cc9;min-height:68px;padding-inline:14px;transition:transform .24s,border-color .24s,background .24s}
+.row:hover{transform:translateX(3px);background:#194641df;border-color:#b0ffdf7d}.arrow{transition:transform .23s}.row:hover .arrow{transform:translate(2px,-2px)}
+@media(max-width:800px){.hero{gap:28px;padding-block:50px}.plinth{padding:13px}}
+@media(max-width:650px){.hero{gap:26px;padding:32px 0}.plinth{border-radius:18px}.scene-actions{margin-top:12px}.head{min-height:65px}.header-link{font-size:12px}.directory{padding-top:18px}.row{min-height:63px}.row:hover{transform:none}}
+@media(max-width:360px){.panel-foot{column-gap:5px}.plinth{padding:10px}.controls-label{font-size:10px}}
+html[data-still] *,html[data-still] *::before,html[data-still] *::after{transition:none!important;animation:none!important}
 </style></head>
-<body><header class="wrap head"><a class="brand" href="./" aria-label="Yun App 首页"><svg viewBox="0 0 490 154" aria-hidden="true" class="wordmark"><defs><linearGradient id="cheddar" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ffe397"/><stop offset=".62" stop-color="#f9c65e"/><stop offset="1" stop-color="#f4af43"/></linearGradient></defs><g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M28 28 57 57 85 28 M57 57v51 M107 57v25c0 19 9 26 22 26s24-10 24-26V57 M153 85v23 M178 106V58 M180 79c0-15 9-22 20-22 13 0 21 9 21 24v26 M258 107l29-79q4-9 8 0l28 79 M269 78h44 M345 58v73 M347 69q8-13 21-13c15 0 25 11 25 26s-11 26-25 26q-14 0-22-12 M418 57v74 M420 69q8-13 21-13c15 0 25 11 25 26s-11 26-25 26q-14 0-22-12" transform="translate(1 5)" stroke="#56351c" stroke-width="25"/><path d="M28 28 57 57 85 28 M57 57v51 M107 57v25c0 19 9 26 22 26s24-10 24-26V57 M153 85v23 M178 106V58 M180 79c0-15 9-22 20-22 13 0 21 9 21 24v26 M258 107l29-79q4-9 8 0l28 79 M269 78h44 M345 58v73 M347 69q8-13 21-13c15 0 25 11 25 26s-11 26-25 26q-14 0-22-12 M418 57v74 M420 69q8-13 21-13c15 0 25 11 25 26s-11 26-25 26q-14 0-22-12" stroke="#805021" stroke-width="24"/><path d="M28 28 57 57 85 28 M57 57v51 M107 57v25c0 19 9 26 22 26s24-10 24-26V57 M153 85v23 M178 106V58 M180 79c0-15 9-22 20-22 13 0 21 9 21 24v26 M258 107l29-79q4-9 8 0l28 79 M269 78h44 M345 58v73 M347 69q8-13 21-13c15 0 25 11 25 26s-11 26-25 26q-14 0-22-12 M418 57v74 M420 69q8-13 21-13c15 0 25 11 25 26s-11 26-25 26q-14 0-22-12" stroke="url(#cheddar)" stroke-width="21"/></g><g fill="#ba6a25" stroke="#ffe29e" stroke-width="1.3"><circle cx="38" cy="40" r="3.5"/><circle cx="60" cy="64" r="3.8"/><circle cx="57" cy="92" r="4.6"/><circle cx="109" cy="74" r="3.7"/><circle cx="131" cy="107" r="4"/><circle cx="151" cy="83" r="2.5"/><circle cx="178" cy="65" r="3"/><circle cx="207" cy="59" r="3.3"/><circle cx="221" cy="96" r="4"/><circle cx="275" cy="62" r="3.8"/><circle cx="289" cy="31" r="3.2"/><circle cx="304" cy="74" r="3.4"/><circle cx="320" cy="101" r="4.5"/><circle cx="346" cy="79" r="3"/><circle cx="346" cy="118" r="4.1"/><circle cx="382" cy="62" r="3.1"/><circle cx="391" cy="92" r="3.4"/><circle cx="421" cy="107" r="4"/><circle cx="449" cy="58" r="4"/><circle cx="467" cy="79" r="3.1"/></g></svg><span class="brand-label" aria-hidden="true">个人工作台</span></a><a class="header-link" href="https://cold-frog-0e9a.yun282.workers.dev/">打开现有 Yun App <span aria-hidden="true">↗</span></a></header>
+<body><canvas class="tide" aria-hidden="true"></canvas><header class="wrap head"><a class="brand" href="./" aria-label="Yun App 首页"><svg viewBox="0 0 490 154" aria-hidden="true" class="wordmark"><defs><linearGradient id="cheddar" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ffe397"/><stop offset=".62" stop-color="#f9c65e"/><stop offset="1" stop-color="#f4af43"/></linearGradient></defs><g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M28 28 57 57 85 28 M57 57v51 M107 57v25c0 19 9 26 22 26s24-10 24-26V57 M153 85v23 M178 106V58 M180 79c0-15 9-22 20-22 13 0 21 9 21 24v26 M258 107l29-79q4-9 8 0l28 79 M269 78h44 M345 58v73 M347 69q8-13 21-13c15 0 25 11 25 26s-11 26-25 26q-14 0-22-12 M418 57v74 M420 69q8-13 21-13c15 0 25 11 25 26s-11 26-25 26q-14 0-22-12" transform="translate(1 5)" stroke="#56351c" stroke-width="25"/><path d="M28 28 57 57 85 28 M57 57v51 M107 57v25c0 19 9 26 22 26s24-10 24-26V57 M153 85v23 M178 106V58 M180 79c0-15 9-22 20-22 13 0 21 9 21 24v26 M258 107l29-79q4-9 8 0l28 79 M269 78h44 M345 58v73 M347 69q8-13 21-13c15 0 25 11 25 26s-11 26-25 26q-14 0-22-12 M418 57v74 M420 69q8-13 21-13c15 0 25 11 25 26s-11 26-25 26q-14 0-22-12" stroke="#805021" stroke-width="24"/><path d="M28 28 57 57 85 28 M57 57v51 M107 57v25c0 19 9 26 22 26s24-10 24-26V57 M153 85v23 M178 106V58 M180 79c0-15 9-22 20-22 13 0 21 9 21 24v26 M258 107l29-79q4-9 8 0l28 79 M269 78h44 M345 58v73 M347 69q8-13 21-13c15 0 25 11 25 26s-11 26-25 26q-14 0-22-12 M418 57v74 M420 69q8-13 21-13c15 0 25 11 25 26s-11 26-25 26q-14 0-22-12" stroke="url(#cheddar)" stroke-width="21"/></g><g fill="#ba6a25" stroke="#ffe29e" stroke-width="1.3"><circle cx="38" cy="40" r="3.5"/><circle cx="60" cy="64" r="3.8"/><circle cx="57" cy="92" r="4.6"/><circle cx="109" cy="74" r="3.7"/><circle cx="131" cy="107" r="4"/><circle cx="151" cy="83" r="2.5"/><circle cx="178" cy="65" r="3"/><circle cx="207" cy="59" r="3.3"/><circle cx="221" cy="96" r="4"/><circle cx="275" cy="62" r="3.8"/><circle cx="289" cy="31" r="3.2"/><circle cx="304" cy="74" r="3.4"/><circle cx="320" cy="101" r="4.5"/><circle cx="346" cy="79" r="3"/><circle cx="346" cy="118" r="4.1"/><circle cx="382" cy="62" r="3.1"/><circle cx="391" cy="92" r="3.4"/><circle cx="421" cy="107" r="4"/><circle cx="449" cy="58" r="4"/><circle cx="467" cy="79" r="3.1"/></g></svg><span class="brand-label" aria-hidden="true">个人工作台</span></a><a class="header-link" href="https://cold-frog-0e9a.yun282.workers.dev/">打开现有 Yun App <span aria-hidden="true">↗</span></a></header>
 <main class="wrap">
 <section class="hero" aria-labelledby="page-title"><div>
 <p class="kicker">YUN / WORKSPACE</p>
 <h1 id="page-title">云的工作台</h1>
 <p class="intro">收集正在做的小项目和前端练习。这里的交互可以直接上手，不用看视频猜效果。</p>
-<a class="primary" href="demos/">打开交互练习 <span aria-hidden="true">→</span></a>
+<a class="primary" href="demos/">打开交互练习 <span aria-hidden="true">→</span></a><div class="scene-actions" hidden aria-label="首页动效控制"><button type="button" class="scene-action" id="disturb"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="15" rx="9" ry="4"/><ellipse cx="12" cy="15" rx="5" ry="2"/><path d="M12 3v7" stroke-linecap="round"/></svg>拨动水纹</button><button type="button" class="scene-action" id="still" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5v14M15 5v14"/></svg><span>暂停动效</span></button></div>
 </div>
 <section class="plinth" aria-label="交互预览：光圈调整">
 <div class="preview-top"><p class="series">交互预览 / 01</p><p class="tag">景深对比</p></div>
@@ -42,4 +71,44 @@ h1{font-size:clamp(44px,6.2vw,82px);font-weight:800;letter-spacing:-.078em;line-
 <script>
 const segment=document.querySelector('.segments'),buttons=[...segment.querySelectorAll('button')],photos=[...document.querySelectorAll('.picture img')];
 buttons.forEach((button,i)=>button.addEventListener('click',()=>{segment.style.setProperty('--selected',i);buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));photos.forEach((image,j)=>image.classList.toggle('on',i===j));}));
+
+const layer=document.querySelector('.tide'),ctx=layer.getContext('2d',{alpha:true}),switcher=document.querySelector('#still'),disturb=document.querySelector('#disturb');
+if(ctx){
+ document.querySelector('.scene-actions').hidden=false;
+ const mq=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(hover:hover) and (pointer:fine)');
+ let manual=false, stopped=false, w=0,h=0,frame=0,t=0,last=0,tx=0,ty=0,x=0,y=0,waves=[];
+ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+ function size(){w=Math.max(1,innerWidth);h=Math.max(1,innerHeight);const s=Math.min(1.25,devicePixelRatio||1,1450/Math.max(w,h));layer.width=Math.ceil(w*s);layer.height=Math.ceil(h*s);ctx.setTransform(layer.width/w,0,0,layer.height/h,0,0);draw()}
+ function glow(cx,cy,r,color){const g=ctx.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,color);g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(0,0,w,h)}
+ function draw(){
+  ctx.clearRect(0,0,w,h);
+  const span=Math.max(w,h), sway=Math.sin(t*.42);
+  glow(w*(.79+.15*sway)+x*.11,h*(.17+.16*Math.cos(t*.36))+y*.08,span*.67,'rgba(30,160,138,.4)');
+  glow(w*(.73+.22*Math.cos(t*.33)),h*(.76+.13*sway),span*.49,'rgba(58,110,148,.24)');
+  glow(w*(.12+.1*Math.sin(t*.51)),h*.66,span*.44,'rgba(75,163,114,.25)');
+  const g=ctx.createLinearGradient(0,h*.8,w,h*.3);g.addColorStop(0,'rgba(97,209,146,.06)');g.addColorStop(.40,'rgba(101,235,199,.24)');g.addColorStop(.65,'rgba(178,255,221,.46)');g.addColorStop(1,'rgba(85,196,209,.03)');
+  const shift=x*.10, dy=y*.065, amp=Math.min(85,h*.095);
+  function ribbon(base,phase){
+   ctx.moveTo(-w*.10,base);
+   ctx.bezierCurveTo(w*.10+shift,base+amp*(1.6+phase)+dy,w*.35+shift,base+amp*(1.9+phase),w*.58+shift,base-amp*.17);
+   ctx.bezierCurveTo(w*.77+shift,base-amp*(2.8-phase),w*.96+shift,base-amp*(2.3+phase)+dy,w*1.12,base-amp*.55);
+  }
+  for(let i=0;i<28;i++){const u=i/27, phase=Math.sin(t*.7+u*3)*.40;const base=h*(.45+u*.32)+amp*Math.sin(t*.55+u*3.4)*.95;ctx.globalAlpha=Math.sin(u*Math.PI)*.65+.2;ctx.strokeStyle=g;ctx.lineWidth=i%6===0?1.5:.75;ctx.beginPath();ribbon(base,phase);ctx.stroke();}
+  ctx.globalAlpha=1;
+  for(const wave of waves){const age=t-wave.at, life=1.55;if(age<0||age>life)continue;const f=age/life,r=8+(1-Math.pow(1-f,1.42))*Math.min(span*.28,305),cx=wave.u*w,cy=wave.v*h;
+    for(let k=0;k<3;k++){const rr=Math.max(2,r-k*12);ctx.lineWidth=k===0?1.6:1;ctx.strokeStyle='rgba(167,255,220,'+(1-f)*(.74-k*.18)+')';ctx.beginPath();ctx.ellipse(cx,cy,rr,rr*.64,-.16,0,Math.PI*2);ctx.stroke();}
+  }
+  waves=waves.filter(o=>t-o.at<1.55);
+ }
+ function tick(ms){frame=0;const delta=last?Math.min((ms-last)/1000,.045):0;last=ms;t+=delta;x+=(tx-x)*.075;y+=(ty-y)*.075;draw();if(!stopped&&!document.hidden)frame=requestAnimationFrame(tick)}
+ function sync(){stopped=mq.matches||manual;document.documentElement.toggleAttribute('data-still',stopped);switcher.setAttribute('aria-pressed',String(stopped));switcher.disabled=mq.matches;switcher.querySelector('span').textContent=mq.matches?'已减少动态':(stopped?'恢复动效':'暂停动效');disturb.disabled=stopped;
+  if(stopped||document.hidden){cancelAnimationFrame(frame);frame=0;last=0;waves=[];tx=ty=x=y=0;draw()}else if(!frame){last=0;frame=requestAnimationFrame(tick)}
+ }
+ function drop(cx,cy){if(stopped)return;waves.push({u:clamp(cx/w,0,1),v:clamp(cy/h,0,1),at:t});if(waves.length>8)waves.shift()}
+ switcher.addEventListener('click',()=>{manual=!manual;sync()});disturb.addEventListener('click',()=>drop(w*.7,h*.62));
+ addEventListener('resize',size,{passive:true});document.addEventListener('visibilitychange',sync);mq.addEventListener('change',sync);
+ document.addEventListener('pointermove',e=>{if(stopped||!fine.matches||e.pointerType!=='mouse')return;tx=e.clientX-w/2;ty=e.clientY-h/2;const target=e.target.closest('.plinth,.scene-action,.row,.primary');if(target){const r=target.getBoundingClientRect();target.style.setProperty('--lx',e.clientX-r.left+'px');target.style.setProperty('--ly',e.clientY-r.top+'px')}},{passive:true});
+ document.addEventListener('click',e=>{if(!e.target.closest('a,button,.plinth')&&e.detail>0)drop(e.clientX,e.clientY)});
+ size();sync();
+}
 </script></body></html>
